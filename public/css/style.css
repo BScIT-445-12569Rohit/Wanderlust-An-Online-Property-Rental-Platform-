@@ -1,0 +1,67 @@
+
+body{
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+.container{
+    flex: 1;
+}
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+.fa-compass{
+    color: red;
+    font-size: 2rem;
+}
+.nav-link{
+   color: #222 !important;
+}
+
+/* footer */
+.f-info-link a{
+    text-decoration: none;
+    color: #222;
+}
+.f-info-link a:hover{
+    text-decoration: underline;
+}
+.f-info{
+    height: 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100vw;
+    background-color: rgba(128, 128, 128,0.97);
+}
+
+.f-info-socal i{
+    margin: 0.4rem;
+}
+
+
+/* cards */
+.card{
+    border: none !important;
+    margin-bottom:2rem;
+}
+.card-img-top{
+    border-radius: 0.5rem;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+
+/* show.ejs */
+.btns{
+   display: flex;
+   
+} 
+.fa-star {
+    color: rgb(200, 200, 25);
+}

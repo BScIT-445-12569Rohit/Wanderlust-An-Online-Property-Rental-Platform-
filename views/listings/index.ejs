@@ -1,0 +1,290 @@
+<% layout("/layout/boilerplate.ejs") %>
+
+<style>
+    #filters {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .filter {
+        margin: 1.5rem;
+        text-align: center;
+        opacity: 0.7;
+    }
+    .filter p {
+        font-size: 0.7rem;
+    }
+    .filter:hover {
+        opacity: 1;
+        cursor: pointer;
+    }
+    .tax-info {
+        display: none;
+    }
+    .tax-toggle {
+        border: 1px solid black;
+        height: 3rem;
+        padding: 0.7rem;
+        border-radius: 1rem;
+        margin-left: 2rem;
+        margin-top: 1.3rem;
+    }
+
+    /* Search & Filter Panel */
+    .search-filter-panel {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 16px;
+        padding: 1.2rem 1.5rem;
+        margin: 1.5rem 0 1.5rem 0;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .search-filter-panel form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: flex-end;
+    }
+    .sf-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    .sf-group label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .sf-group input, .sf-group select {
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border 0.2s;
+    }
+    .sf-group input:focus, .sf-group select:focus {
+        border-color: #fe424d;
+    }
+    .sf-btn {
+        background: #fe424d;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 0.55rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .sf-btn:hover {
+        background: #e03a44;
+    }
+    .sf-reset {
+        background: transparent;
+        color: #555;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 0.55rem 1.2rem;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+    .sf-reset:hover {
+        background: #f5f5f5;
+        color: #222;
+    }
+    .sf-error {
+        color: #fe424d;
+        font-size: 0.85rem;
+        display: none;
+        width: 100%;
+    }
+    .no-results {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: #888;
+    }
+    .no-results i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+        color: #ccc;
+    }
+    .no-results h4 {
+        color: #444;
+    }
+    /* Spinner overlay */
+    .search-loader {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(255,255,255,0.7);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+    .search-loader.active {
+        display: flex;
+    }
+    .search-loader .spinner-border {
+        width: 3rem;
+        height: 3rem;
+        color: #fe424d;
+    }
+</style>
+
+<!-- Loading Overlay -->
+<div class="search-loader" id="searchLoader">
+    <div class="text-center">
+        <div class="spinner-border" role="status"></div>
+        <p class="mt-2" style="font-weight:600;color:#fe424d;">Searching...</p>
+    </div>
+</div>
+
+<!-- Search & Filter Panel -->
+<div class="search-filter-panel">
+    <form method="GET" action="/listings" id="searchForm">
+        <div class="sf-group" style="flex:2;min-width:180px;">
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Search destination..." value="<%= searchQuery.location %>">
+        </div>
+        <div class="sf-group" style="flex:1;min-width:110px;">
+            <label>Min Price (₹)</label>
+            <input type="number" name="minPrice" min="0" placeholder="0" value="<%= searchQuery.minPrice %>">
+        </div>
+        <div class="sf-group" style="flex:1;min-width:110px;">
+            <label>Max Price (₹)</label>
+            <input type="number" name="maxPrice" min="0" placeholder="Any" value="<%= searchQuery.maxPrice %>">
+        </div>
+        <div class="sf-group" style="min-width:150px;">
+            <label>Sort By</label>
+            <select name="sort">
+                <option value="" <%= searchQuery.sort === "" ? "selected" : "" %>>Default</option>
+                <option value="price_asc" <%= searchQuery.sort === "price_asc" ? "selected" : "" %>>Price: Low → High</option>
+                <option value="price_desc" <%= searchQuery.sort === "price_desc" ? "selected" : "" %>>Price: High → Low</option>
+            </select>
+        </div>
+        <div class="sf-group" style="justify-content:flex-end;">
+            <label>&nbsp;</label>
+            <button type="submit" class="sf-btn"><i class="fa-solid fa-magnifying-glass"></i>&nbsp; Search</button>
+        </div>
+        <div class="sf-group" style="justify-content:flex-end;">
+            <label>&nbsp;</label>
+            <a href="/listings" class="sf-reset"><i class="fa-solid fa-xmark"></i>&nbsp; Reset</a>
+        </div>
+        <div class="sf-error" id="sfError"></div>
+    </form>
+</div>
+
+<!-- <div id="filters">
+    <div class="filter">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Room</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p>Iconics cities</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-mountain"></i></div>
+        <p>Mountains</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+        <p>Castles</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Amazing Pools</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-campground"></i></div>
+        <p>Camping</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-cow"></i></div>
+        <p>Room</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-snowflake"></i></div>
+        <p>Arctic</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-igloo"></i></div>
+        <p>Domes</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-ship"></i></div>
+        <p>Boats</p>
+    </div>
+    <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+            <label class="form-check-label" for="switchCheckDefault">Display after taxes</label>
+        </div>
+    </div>
+</div> -->
+
+<% if (allisting.length === 0) { %>
+    <div class="no-results">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <h4>No places found matching your search</h4>
+        <p>Try adjusting your filters or search for a different location.</p>
+        <a href="/listings" class="sf-btn" style="display:inline-block;margin-top:1rem;text-decoration:none;">View All Listings</a>
+    </div>
+<% } else { %>
+    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1">
+        <% for (list of allisting) { %>
+            <a style="text-decoration: none;" href="/listings/<%= list._id %>">
+                <div class="card col">
+                    <img src="<%= list.image.url %>" style="height: 20rem;" class="card-img-top" alt="listing-image">
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b><%= list.title %></b><br>
+                            &#8377; <%= list.price.toLocaleString("en-IN") %> / night
+                            &nbsp; <i class="tax-info">+18% GST</i>
+                        </p>
+                    </div>
+                </div>
+            </a>
+        <% } %>
+    </div>
+<% } %>
+
+<!-- <%- include("../includes/footer.ejs") %> -->
+
+<script>
+    // Tax toggle
+    let taxSwitch = document.getElementById("switchCheckDefault");
+    taxSwitch.addEventListener("click", () => {
+        let taxInfo = document.getElementsByClassName("tax-info");
+        for (info of taxInfo) {
+            info.style.display = info.style.display !== "inline" ? "inline" : "none";
+        }
+    });
+
+    // Form validation + loader
+    document.getElementById("searchForm").addEventListener("submit", function (e) {
+        const minP = this.minPrice.value;
+        const maxP = this.maxPrice.value;
+        const errEl = document.getElementById("sfError");
+
+        if (minP && maxP && Number(minP) > Number(maxP)) {
+            e.preventDefault();
+            errEl.textContent = "Min Price cannot be greater than Max Price.";
+            errEl.style.display = "block";
+            return;
+        }
+        errEl.style.display = "none";
+        document.getElementById("searchLoader").classList.add("active");
+    });
+</script>

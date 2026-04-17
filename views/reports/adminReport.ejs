@@ -1,0 +1,118 @@
+<% layout("layout/boilerplate") %>
+
+<style>
+  @media print {
+    .no-print { display: none !important; }
+    .navbar, footer, .flash-container, .ai-chat-container { display: none !important; }
+    body { background: white !important; }
+    .report-table { font-size: 11px; }
+  }
+  .report-table th { background-color: #f8f9fa; }
+  .summary-card { border-left: 4px solid #0d6efd; }
+</style>
+
+<div class="mt-4 mb-5">
+  <h2 class="text-center mb-4">
+    <i class="fa-solid fa-chart-bar"></i> Admin Booking Report
+  </h2>
+
+  <!-- Summary Cards -->
+  <div class="row mb-4">
+    <div class="col-md-6 mb-3">
+      <div class="card shadow-sm summary-card">
+        <div class="card-body text-center">
+          <h4 class="text-primary"><%= totalBookings %></h4>
+          <p class="mb-0">Total Bookings</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-3">
+      <div class="card shadow-sm" style="border-left: 4px solid #198754;">
+        <div class="card-body text-center">
+          <h4 class="text-success">&#8377; <%= totalRevenue.toLocaleString("en-IN") %></h4>
+          <p class="mb-0">Total Revenue (Completed)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Date Filter -->
+  <div class="card mb-4 no-print">
+    <div class="card-body">
+      <form action="/admin/report" method="GET" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label for="from" class="form-label">From Date</label>
+          <input type="date" class="form-control" id="from" name="from" value="<%= from %>">
+        </div>
+        <div class="col-md-4">
+          <label for="to" class="form-label">To Date</label>
+          <input type="date" class="form-control" id="to" name="to" value="<%= to %>">
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-filter"></i> Filter
+          </button>
+          <a href="/admin/report" class="btn btn-outline-secondary ms-2">Reset</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="text-end mb-3 no-print">
+    <button class="btn btn-outline-primary btn-sm" onclick="window.print()">
+      <i class="fa-solid fa-print"></i> Print Report
+    </button>
+    <a href="/admin/report/pdf?from=<%= from %>&to=<%= to %>" class="btn btn-outline-danger btn-sm ms-2">
+      <i class="fa-solid fa-file-pdf"></i> Download PDF
+    </a>
+  </div>
+
+  <% if (bookings.length === 0) { %>
+    <div class="alert alert-info text-center">
+      <i class="fa-solid fa-circle-info"></i> No bookings found for the selected criteria.
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover table-striped report-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Listing</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Total Price</th>
+            <th>Payment Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% bookings.forEach((b, i) => { %>
+            <tr>
+              <td><%= i + 1 %></td>
+              <td><%= b.user ? b.user.username : "Deleted User" %></td>
+              <td><%= b.listing ? b.listing.title : "Deleted Listing" %></td>
+              <td><%= new Date(b.checkIn).toLocaleDateString("en-IN") %></td>
+              <td><%= new Date(b.checkOut).toLocaleDateString("en-IN") %></td>
+              <td>&#8377; <%= b.totalPrice.toLocaleString("en-IN") %></td>
+              <td>
+                <span class="badge 
+                  <%= b.paymentStatus === 'completed' ? 'bg-success' : 
+                      b.paymentStatus === 'pending' ? 'bg-warning text-dark' : 
+                      b.paymentStatus === 'failed' ? 'bg-danger' : 'bg-secondary' %>">
+                  <%= b.paymentStatus %>
+                </span>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+  <div class="text-center no-print">
+    <a href="/admin/dashboard" class="btn btn-secondary btn-sm">
+      <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+    </a>
+  </div>
+</div>

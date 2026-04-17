@@ -1,0 +1,55 @@
+<% layout("/layout/boilerplate.ejs") %> 
+   <div class="row">
+      <div class="col-8 offset-2">
+         <h3>Edit one</h3>
+              <form method="post" action="/listings/<%= list._id%>?_method=PUT"
+                novalidate class="needs-validation" enctype="multipart/form-data">
+            <div class="mb-3">
+               <label for="title" class="form-lable">Title</label>
+                <input value="<%= list.title %>" name="list[title]"
+                 class="form-control" type="text" required>
+                 <div class="valid-feedback">title looks good!</div>
+               <div class="invalid-feedback">ensure field is not empty</div>
+            </div>
+            <div class="row">
+               <div class="mb-3 col-md-4">
+               <label for="price" class="form-lable">Price</label>
+               <input value="<%= list.price %>" name="list[price]" class="form-control" type="number" required>
+               <div class="valid-feedback">looks good!</div>
+               <div class="invalid-feedback">not valid</div>
+            </div>
+             <div class="mb-3 col-md-8">
+               <label for="country" class="form-lable">Country</label>
+               <input value="<%= list.country %>" name="list[country]" class="form-control" type="text" required>
+               <div class="valid-feedback">looks good!</div>
+               <div class="invalid-feedback">not valid</div>
+            </div>
+            </div>
+            <div class="mb-3">
+               <label for="location" class="form-lable">Location</label>
+                <input value="<%= list.location %>" name="list[location]"
+                 class="form-control" type="text" required>
+                 <div class="valid-feedback">looks good!</div>
+               <div class="invalid-feedback">not valid</div>
+            </div>
+            <div class="mb-3">
+              <img src="<%= orignalImage %>" style="height: 200px; ">
+            </div>
+            <div class="mb-3">
+               <label for="image" class="form-lable">Update Image</label>
+              <input name="list[image]"
+               type="file" class="form-control" >
+               <div class="valid-feedback">looks good!</div>
+               <div class="invalid-feedback">link is not valid</div>
+            </div>
+            <div class="mb-3">
+               <label for="description" class="form-lable">Description</label>
+              <textarea placeholder="description" class="form-control" name="list[description]"
+               type="text" required><%= list.description%></textarea>
+               <div class="valid-feedback">looks good!</div>
+               <div class="invalid-feedback">Add your description</div>
+            </div>
+            <button class="btn btn-dark ">Edit</button>
+         </form>
+      </div>
+   </div>

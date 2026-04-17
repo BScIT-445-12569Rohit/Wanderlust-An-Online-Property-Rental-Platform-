@@ -1,0 +1,72 @@
+<% layout("layout/boilerplate") %>
+
+<style>
+  @media print {
+    .no-print { display: none !important; }
+    .navbar, footer, .flash-container, .ai-chat-container { display: none !important; }
+    body { background: white !important; }
+    .report-table { font-size: 12px; }
+  }
+  .report-table th { background-color: #f8f9fa; }
+</style>
+
+<div class="mt-4 mb-5">
+  <h2 class="text-center mb-4">
+    <i class="fa-solid fa-file-lines"></i> My Booking Report
+  </h2>
+
+  <div class="text-end mb-3 no-print">
+    <button class="btn btn-outline-primary btn-sm" onclick="window.print()">
+      <i class="fa-solid fa-print"></i> Print Report
+    </button>
+    <a href="/my-report/pdf" class="btn btn-outline-danger btn-sm ms-2">
+      <i class="fa-solid fa-file-pdf"></i> Download PDF
+    </a>
+  </div>
+
+  <% if (bookings.length === 0) { %>
+    <div class="alert alert-info text-center">
+      <i class="fa-solid fa-circle-info"></i> No bookings found.
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover report-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Listing</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Total Price</th>
+            <th>Payment Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% bookings.forEach((b, i) => { %>
+            <tr>
+              <td><%= i + 1 %></td>
+              <td><%= b.listing ? b.listing.title : "Deleted Listing" %></td>
+              <td><%= new Date(b.checkIn).toLocaleDateString("en-IN") %></td>
+              <td><%= new Date(b.checkOut).toLocaleDateString("en-IN") %></td>
+              <td>&#8377; <%= b.totalPrice.toLocaleString("en-IN") %></td>
+              <td>
+                <span class="badge 
+                  <%= b.paymentStatus === 'completed' ? 'bg-success' : 
+                      b.paymentStatus === 'pending' ? 'bg-warning text-dark' : 
+                      b.paymentStatus === 'failed' ? 'bg-danger' : 'bg-secondary' %>">
+                  <%= b.paymentStatus %>
+                </span>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+  <div class="text-center no-print">
+    <a href="/listings" class="btn btn-secondary btn-sm">
+      <i class="fa-solid fa-arrow-left"></i> Back to Listings
+    </a>
+  </div>
+</div>

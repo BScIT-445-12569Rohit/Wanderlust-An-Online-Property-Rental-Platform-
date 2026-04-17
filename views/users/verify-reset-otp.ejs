@@ -1,0 +1,16 @@
+<% layout("/layout/boilerplate.ejs") -%>
+
+<div class="row mt-3">
+  <h1><div class="col-6 offset-3">Verify OTP</div></h1>
+  <div class="col-6 offset-3">
+    <p>Enter the OTP sent to your email to verify your identity.</p>
+    <form action="/verify-reset-otp" method="post" novalidate class="needs-validation">
+      <div class="mb-3">
+        <label for="otp" class="form-label">Enter OTP</label>
+        <input type="text" name="otp" id="otp" class="form-control" maxlength="6" pattern="\d{6}" required placeholder="6-digit code">
+        <div class="invalid-feedback">Please enter a valid 6-digit OTP.</div>
+      </div>
+      <button class="btn btn-success">Verify OTP</button>
+    </form>
+  </div>
+</div>

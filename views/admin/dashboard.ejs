@@ -1,0 +1,48 @@
+<% layout("layout/boilerplate") %>
+
+<div class="admin-panel mt-4">
+    <h2 class="text-center mb-4"><i class="fa-solid fa-shield-halved"></i> Admin Dashboard</h2>
+
+    <div class="row text-center mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h1 class="text-primary"><%= userCount %></h1>
+                    <h5>Total Users</h5>
+                    <a href="/admin/users" class="btn btn-outline-primary btn-sm mt-2">Manage Users</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h1 class="text-success"><%= listingCount %></h1>
+                    <h5>Total Listings</h5>
+                    <a href="/admin/listings" class="btn btn-outline-success btn-sm mt-2">Manage Listings</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h1 class="text-warning"><%= reviewCount %></h1>
+                    <h5>Total Reviews</h5>
+                    <a href="/admin/reviews" class="btn btn-outline-warning btn-sm mt-2">Manage Reviews</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h1 class="text-info"><i class="fa-solid fa-chart-bar"></i></h1>
+                    <h5>Booking Reports</h5>
+                    <a href="/admin/report" class="btn btn-outline-info btn-sm mt-2">View Reports</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a href="/listings" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to Site</a>
+    </div>
+</div>

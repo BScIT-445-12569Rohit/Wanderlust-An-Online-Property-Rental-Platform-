@@ -1,0 +1,25 @@
+<% layout("/layout/boilerplate.ejs") -%>
+
+<div class="row mt-5">
+  <div class="col-8 offset-2 text-center">
+    <div class="card shadow p-4">
+      <div class="card-body">
+        <i class="fa-solid fa-circle-check fa-4x text-success mb-3"></i>
+        <h2 class="text-success">Payment Successful! 🎉</h2>
+        <hr>
+        <div class="text-start mt-4">
+          <h4><%= booking.listing.title %></h4>
+          <p><i class="fa-solid fa-calendar-day me-2"></i><strong>Check-in:</strong> <%= booking.checkIn.toDateString() %></p>
+          <p><i class="fa-solid fa-calendar-check me-2"></i><strong>Check-out:</strong> <%= booking.checkOut.toDateString() %></p>
+          <p><i class="fa-solid fa-indian-rupee-sign me-2"></i><strong>Total Paid:</strong> ₹<%= booking.totalPrice.toLocaleString("en-IN") %></p>
+          <p><i class="fa-solid fa-hashtag me-2"></i><strong>Payment ID:</strong> <%= booking.paymentId %></p>
+          <p><strong>Status:</strong> <span class="badge bg-success"><%= booking.status %></span></p>
+        </div>
+        <div class="mt-4">
+          <a href="/bookings" class="btn btn-dark me-2"><i class="fa-solid fa-list me-1"></i>My Bookings</a>
+          <a href="/listings" class="btn btn-outline-dark"><i class="fa-solid fa-compass me-1"></i>Explore More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

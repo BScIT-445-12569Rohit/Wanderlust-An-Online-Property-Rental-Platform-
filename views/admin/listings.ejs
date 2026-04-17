@@ -1,0 +1,43 @@
+<% layout("layout/boilerplate") %>
+
+<div class="admin-panel mt-4">
+    <h2 class="mb-3"><i class="fa-solid fa-house"></i> Listing Management</h2>
+    <a href="/admin/dashboard" class="btn btn-outline-secondary btn-sm mb-3"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+
+    <% if(listings.length === 0) { %>
+        <p class="text-muted">No listings found.</p>
+    <% } else { %>
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Location</th>
+                    <th>Price</th>
+                    <th>Owner</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% listings.forEach((listing, i) => { %>
+                <tr>
+                    <td><%= i + 1 %></td>
+                    <td><a href="/listings/<%= listing._id %>"><%= listing.title %></a></td>
+                    <td><%= listing.location %></td>
+                    <td>₹<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %></td>
+                    <td><%= listing.owner ? listing.owner.username : "Unknown" %></td>
+                    <td>
+                        <form method="POST" action="/admin/listing/<%= listing._id %>?_method=DELETE"
+                              onsubmit="return confirm('Are you sure you want to delete this listing?');"
+                              style="display:inline;">
+                            <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+    <% } %>
+</div>
